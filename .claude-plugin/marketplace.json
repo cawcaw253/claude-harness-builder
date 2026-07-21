@@ -1,0 +1,18 @@
+{
+  "name": "cawcaw253",
+  "owner": {
+    "name": "cawcaw253",
+    "email": "cawcaw253@gmail.com",
+    "url": "https://github.com/cawcaw253"
+  },
+  "description": "Interactive wizard that builds a Claude Code harness in your project",
+  "plugins": [
+    {
+      "name": "claude-harness-builder",
+      "source": "./",
+      "description": "Interactive wizard that builds a harness in your project (settings.json, CLAUDE.md, hooks, custom commands) with confirm-before-write steps and resume support",
+      "category": "security",
+      "keywords": ["harness", "wizard", "generator", "hooks", "permissions", "settings", "claude-md", "guardrails"]
+    }
+  ]
+}
