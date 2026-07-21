@@ -1,3 +1,5 @@
+[English](docs/en/README.md) | [한국어](docs/ko/README.md)
+
 # claude-harness-builder
 
 An interactive wizard plugin for [Claude Code](https://code.claude.com) that **builds a
@@ -85,6 +87,11 @@ claude-harness-builder/
 ├── .claude-plugin/
 │   ├── plugin.json               # Plugin manifest
 │   └── marketplace.json          # Marketplace catalog (this repo is its own marketplace)
+├── docs/
+│   ├── en/                       # English documentation
+│   │   └── README.md
+│   └── ko/                       # Korean documentation
+│       └── README.md
 └── skills/
     └── wizard/                   # /claude-harness-builder:wizard
         ├── SKILL.md              # Wizard orchestrator: contract, state protocol, phase dispatch
