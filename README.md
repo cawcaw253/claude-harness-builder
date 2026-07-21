@@ -115,8 +115,10 @@ claude plugin validate .
 
 ## Updates
 
-The plugin omits `version`, so any new commit pushed to this repo is treated as a new
-version. Refresh with `/plugin marketplace update cawcaw253`.
+The plugin is versioned with the `version` field in `.claude-plugin/plugin.json`
+(semver). Commits pushed without a version bump are not delivered to users — a release
+happens when the version string changes. Refresh with
+`/plugin marketplace update cawcaw253`.
 
 ## Related
 

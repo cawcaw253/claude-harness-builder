@@ -1,5 +1,6 @@
 {
   "name": "claude-harness-builder",
+  "version": "1.0.0",
   "description": "Interactive wizard that builds a Claude Code harness in your project: settings.json permission presets, a CLAUDE.md skeleton, enforcement hooks for 7 hook events with ready-to-use script templates, and custom slash commands generated from your description. Invoke /claude-harness-builder:wizard or just ask to 'set up a harness for this project'.",
   "author": {
     "name": "cawcaw253"
