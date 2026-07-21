@@ -1,0 +1,43 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON manifests
+        run: |
+          jq empty .claude-plugin/plugin.json
+          jq empty .claude-plugin/marketplace.json
+          jq empty skills/wizard/templates/hooks/pretooluse-rules.json
+
+      - name: Check plugin version is semver
+        run: |
+          version=$(jq -r '.version' .claude-plugin/plugin.json)
+          echo "plugin version: $version"
+          echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' \
+            || { echo "::error::plugin.json version '$version' is not semver (X.Y.Z)"; exit 1; }
+
+      - name: Syntax-check and lint hook script templates
+        run: |
+          set -e
+          for f in skills/wizard/templates/hooks/*.sh; do
+            # Templates carry {{PLACEHOLDER}} markers the wizard substitutes at
+            # install time — swap them for a dummy command so the file is valid shell.
+            sed 's/{{[A-Za-z_]*}}/true/g' "$f" > /tmp/rendered.sh
+            bash -n /tmp/rendered.sh
+            shellcheck -s bash --severity=warning /tmp/rendered.sh
+            echo "OK: $f"
+          done
+
+      - name: Validate plugin with Claude Code CLI
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .

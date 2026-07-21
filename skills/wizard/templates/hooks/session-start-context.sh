@@ -7,6 +7,7 @@ set -euo pipefail
 [[ "${HARNESS_DISABLE_SESSION_START:-0}" == "1" ]] && exit 0
 
 # cwd is not guaranteed; route all paths through PROJ_DIR
+# shellcheck disable=SC2034  # referenced by the {{STATE_SOURCES}} blocks substituted below
 PROJ_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 
 # Fail-open: context injection is convenience, not safety

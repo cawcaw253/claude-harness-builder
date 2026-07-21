@@ -4,6 +4,7 @@
 set -euo pipefail
 
 [[ "${HARNESS_DISABLE_PROMPT_TRIGGER:-0}" == "1" ]] && exit 0
+# shellcheck disable=SC2034  # scaffolding: substituted policies may reference PROJ_DIR
 PROJ_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
 command -v jq >/dev/null 2>&1 || exit 0   # fail-open
 
